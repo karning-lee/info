@@ -1,3 +1,11 @@
+
+/* GLOBAL SETTINGS */
+:root {
+  --site-margin: 20px;
+  --site-font-size: 18pt;
+  --site-letter-spacing: 0.5px;
+}
+
 /* BASE */
 html,
 body {
@@ -31,7 +39,7 @@ body {
   background: #000;
 }
 
-/* Dynamic viewport height */
+/* DYNAMIC VIEWPORT HEIGHT */
 @supports (height: 100dvh) {
   #stage {
     height: 100dvh;
@@ -56,37 +64,63 @@ body {
   z-index: 1;
 }
 
-/* TOP LEFT TEXT */
+/* SHARED TYPOGRAPHY */
 .site-email,
 .site-email:link,
 .site-email:visited,
 .site-email:hover,
-.site-email:active {
+.site-email:active,
+#image-counter {
   position: fixed;
 
-  top: 20px;
-  left: 20px;
-
-  font-size: 18pt;
+  font-family: inherit;
+  font-size: var(--site-font-size);
+  font-weight: normal;
   line-height: 1;
-  letter-spacing: 0.5px;
+  letter-spacing: var(--site-letter-spacing);
 
   color: #000;
 
-  /* single pixel shadow */
   text-shadow: 1px 1px 0 #fff;
 
   text-decoration: none !important;
 
   -webkit-appearance: none;
-
-  /* improves safari rendering */
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;
 
   z-index: 9999;
+}
+
+/* TOP LEFT TEXT */
+.site-email {
+  top: var(--site-margin);
+  left: var(--site-margin);
 
   pointer-events: auto;
+}
+
+/* IMAGE COUNTER: DESKTOP */
+#image-counter {
+  top: var(--site-margin);
+  right: var(--site-margin);
+
+  text-align: right;
+
+  pointer-events: none;
+}
+
+/* IMAGE COUNTER: MOBILE */
+@media (max-width: 768px) {
+  #image-counter {
+    top: auto;
+    right: auto;
+
+    bottom: var(--site-margin);
+    left: var(--site-margin);
+
+    text-align: left;
+  }
 }
 
 /* CLICK ZONES */
