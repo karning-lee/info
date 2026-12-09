@@ -13,9 +13,6 @@
   <div id="stage">
     <img id="slide" alt="" draggable="false" />
 
-    <!-- IMAGE COUNTER -->
-    <div id="image-counter"></div>
-
     <!-- FIXED EMAIL -->
     <a href="mailto:karning.lee@gmail.com" class="site-email">
       Kaming Lee, Recent Work
@@ -24,6 +21,12 @@
       <br>karning.lee@gmail.com
     </a>
 
+    <!-- IMAGE COUNTER AND CAPTION -->
+    <div id="slide-info">
+      <div id="image-counter"></div>
+      <div id="image-caption" hidden></div>
+    </div>
+
     <!-- CLICK ZONES -->
     <div class="nav-zone nav-left" aria-hidden="true"></div>
     <div class="nav-zone nav-right" aria-hidden="true"></div>
@@ -31,38 +34,136 @@
 
   <script>
     const slides = [
-      { desktop: 'assets/img/onesec.gif?v=4', mobile: 'assets/img/onesec_mobile.gif?v=4' },
-      { desktop: 'assets/img/stirfry1.jpg' },
-      { desktop: 'assets/img/stirfry15.jpg' },
-      { desktop: 'assets/img/stirfry14.jpg' },
-      { desktop: 'assets/img/stirfry42.jpg' },
-      { desktop: 'assets/img/stirfry2.jpg' },
-      { desktop: 'assets/img/stirfry3.jpg' },
-      { desktop: 'assets/img/stirfry10.jpg' },
-      { desktop: 'assets/img/stirfry5.jpg' },
-      { desktop: 'assets/img/stirfry18.gif' },
-      { desktop: 'assets/img/stirfry19.gif' },
-      { desktop: 'assets/img/stirfry23.jpg' },
-      { desktop: 'assets/img/stirfry17.gif' },
-      { desktop: 'assets/img/stirfry28.jpg' },
-      { desktop: 'assets/img/stirfry24.jpg' },
-      { desktop: 'assets/img/stirfry25.jpg' },
-      { desktop: 'assets/img/stirfry22.jpg' },
-      { desktop: 'assets/img/stirfry16.gif' },
-      { desktop: 'assets/img/stirfry31.gif' },
-      { desktop: 'assets/img/stirfry37.jpg', mobile: 'assets/img/stirfry32_mobile.jpg' },
-      { desktop: 'assets/img/stirfry40.jpg' },
-      { desktop: 'assets/img/stirfry11.jpg' },
-      { desktop: 'assets/img/stirfry12.jpg' },
-      { desktop: 'assets/img/stirfry43.gif' },
-      { desktop: 'assets/img/stirfry34.jpg' },
-      { desktop: 'assets/img/stirfry35.jpg' },
-      { desktop: 'assets/img/stirfry36.jpg' },
-      { desktop: 'assets/img/stirfry38.jpg' },
-      { desktop: 'assets/img/stirfry39.gif' },
-      { desktop: 'assets/img/stirfry30.jpg' },
-      { desktop: 'assets/img/stirfry41.png' },
-      { desktop: 'assets/img/stirfry44.jpg' }
+      {
+        desktop: 'assets/img/onesec.gif?v=4',
+        mobile: 'assets/img/onesec_mobile.gif?v=4',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry1.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry15.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry14.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry42.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry2.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry3.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry10.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry5.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry18.gif',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry19.gif',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry23.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry17.gif',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry28.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry24.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry25.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry22.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry16.gif',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry31.gif',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry37.jpg',
+        mobile: 'assets/img/stirfry32_mobile.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry40.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry11.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry12.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry43.gif',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry34.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry35.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry36.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry38.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry39.gif',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry30.jpg',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry41.png',
+        caption: ''
+      },
+      {
+        desktop: 'assets/img/stirfry44.jpg',
+        caption: ''
+      }
     ];
 
     let index = 0;
@@ -81,6 +182,13 @@
       // Update image counter
       document.getElementById('image-counter').textContent =
         `${i + 1} of ${slides.length}`;
+
+      // Update image caption
+      const caption = document.getElementById('image-caption');
+      const captionText = s.caption || '';
+
+      caption.textContent = captionText;
+      caption.hidden = !captionText.trim();
     }
 
     function nextSlide() {
@@ -93,20 +201,20 @@
       setSlide(index);
     }
 
-    // Init
+    // INIT
     setSlide(index);
 
-    // Click zones
+    // CLICK ZONES
     document.querySelector('.nav-left').addEventListener('click', prevSlide);
     document.querySelector('.nav-right').addEventListener('click', nextSlide);
 
-    // Keyboard
+    // KEYBOARD
     window.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') nextSlide();
       if (e.key === 'ArrowLeft') prevSlide();
     });
 
-    // Resize: force repaint reliably
+    // RESIZE
     let resizeTimer = null;
 
     window.addEventListener('resize', () => {
@@ -114,7 +222,7 @@
       resizeTimer = setTimeout(() => setSlide(index), 50);
     });
 
-    // Touch swipe
+    // TOUCH SWIPE
     let touchStartX = null;
 
     window.addEventListener('touchstart', (e) => {
@@ -133,7 +241,7 @@
       touchStartX = null;
     }, { passive: true });
 
-    // Discourage casual download
+    // DISCOURAGE CASUAL DOWNLOAD
     document.addEventListener('contextmenu', (e) => e.preventDefault());
     document.addEventListener('dragstart', (e) => e.preventDefault());
   </script>
