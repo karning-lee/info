@@ -1,4 +1,5 @@
-x<!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -11,10 +12,14 @@ x<!DOCTYPE html>
   <!-- STAGE: ALWAYS FULL VIEWPORT -->
   <div id="stage">
     <img id="slide" alt="" draggable="false" />
+
+    <!-- IMAGE COUNTER -->
+    <div id="image-counter"></div>
+
     <!-- FIXED EMAIL -->
     <a href="mailto:karning.lee@gmail.com" class="site-email">
       Kaming Lee, Recent Work
-      <br>exhibition graphics, identities, 
+      <br>exhibition graphics, identities,
       <br>publications, websites
       <br>karning.lee@gmail.com
     </a>
@@ -45,14 +50,14 @@ x<!DOCTYPE html>
       { desktop: 'assets/img/stirfry22.jpg' },
       { desktop: 'assets/img/stirfry16.gif' },
       { desktop: 'assets/img/stirfry31.gif' },
-      { desktop: 'assets/img/stirfry37.jpg', mobile: 'assets/img/stirfry32_mobile.jpg'},
+      { desktop: 'assets/img/stirfry37.jpg', mobile: 'assets/img/stirfry32_mobile.jpg' },
       { desktop: 'assets/img/stirfry40.jpg' },
       { desktop: 'assets/img/stirfry11.jpg' },
       { desktop: 'assets/img/stirfry12.jpg' },
       { desktop: 'assets/img/stirfry43.gif' },
-      { desktop: 'assets/img/stirfry34.jpg' }, 
-      { desktop: 'assets/img/stirfry35.jpg' }, 
-      { desktop: 'assets/img/stirfry36.jpg' }, 
+      { desktop: 'assets/img/stirfry34.jpg' },
+      { desktop: 'assets/img/stirfry35.jpg' },
+      { desktop: 'assets/img/stirfry36.jpg' },
       { desktop: 'assets/img/stirfry38.jpg' },
       { desktop: 'assets/img/stirfry39.gif' },
       { desktop: 'assets/img/stirfry30.jpg' },
@@ -70,7 +75,12 @@ x<!DOCTYPE html>
       const s = slides[i];
       const src = (isMobile() && s.mobile) ? s.mobile : s.desktop;
       const img = document.getElementById('slide');
+
       img.src = src;
+
+      // Update image counter
+      document.getElementById('image-counter').textContent =
+        `${i + 1} of ${slides.length}`;
     }
 
     function nextSlide() {
@@ -83,28 +93,30 @@ x<!DOCTYPE html>
       setSlide(index);
     }
 
-    // init
+    // Init
     setSlide(index);
 
-    // click zones
+    // Click zones
     document.querySelector('.nav-left').addEventListener('click', prevSlide);
     document.querySelector('.nav-right').addEventListener('click', nextSlide);
 
-    // keyboard
+    // Keyboard
     window.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') nextSlide();
       if (e.key === 'ArrowLeft') prevSlide();
     });
 
-    // resize: force repaint reliably
+    // Resize: force repaint reliably
     let resizeTimer = null;
+
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => setSlide(index), 50);
     });
 
-    // touch swipe
+    // Touch swipe
     let touchStartX = null;
+
     window.addEventListener('touchstart', (e) => {
       if (e.touches.length !== 1) return;
       touchStartX = e.touches[0].clientX;
@@ -112,13 +124,16 @@ x<!DOCTYPE html>
 
     window.addEventListener('touchend', (e) => {
       if (touchStartX === null) return;
+
       const dx = e.changedTouches[0].clientX - touchStartX;
+
       if (dx > 50) prevSlide();
       if (dx < -50) nextSlide();
+
       touchStartX = null;
     }, { passive: true });
 
-    // discourage casual download
+    // Discourage casual download
     document.addEventListener('contextmenu', (e) => e.preventDefault());
     document.addEventListener('dragstart', (e) => e.preventDefault());
   </script>
