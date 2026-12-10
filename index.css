@@ -2,6 +2,7 @@
 /* GLOBAL SETTINGS */
 :root {
   --site-margin: 20px;
+  --site-bottom-margin: calc(var(--site-margin) * 1.5);
   --site-font-size: 18pt;
   --site-letter-spacing: 0.5px;
 }
@@ -124,7 +125,7 @@ body {
 #image-caption {
   position: fixed;
 
-  bottom: var(--site-margin);
+  bottom: var(--site-bottom-margin);
   left: var(--site-margin);
   right: var(--site-margin);
 
@@ -148,7 +149,7 @@ body {
   #slide-info {
     position: fixed;
 
-    bottom: var(--site-margin);
+    bottom: var(--site-bottom-margin);
     left: var(--site-margin);
     right: var(--site-margin);
 
